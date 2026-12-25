@@ -1,0 +1,1044 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>منصة Super Goal 3 التفاعلية | أ. مريم الجعيد</title>
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --primary: #0f4c81;
+      --primary-light: #e0eefb;
+      --accent: #0d9488;
+      --accent-light: #ccfbf1;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(15, 76, 129, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Arial, system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f4c81 0%, #1d6fa5 60%, #0d9488 100%);
+      color: #fff;
+      padding: 28px 18px 22px;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(15, 76, 129, 0.18);
+    }
+    header h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.35rem, 2.5vw, 2rem);
+      font-weight: 800;
+    }
+    header p {
+      margin: 0;
+      opacity: 0.92;
+      font-size: 0.98rem;
+    }
+    .teacher-badge {
+      display: inline-block;
+      margin-top: 10px;
+      background: rgba(255,255,255,0.18);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 20px auto 48px;
+      padding: 0 16px;
+    }
+
+    /* Main Navigation Tabs */
+    .main-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--surface);
+      padding: 10px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      border: 1px solid var(--border);
+    }
+    .tab-btn {
+      flex: 1 1 130px;
+      border: 1px solid transparent;
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .tab-btn:hover { background: var(--primary-light); color: var(--primary); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(15, 76, 129, 0.25);
+    }
+
+    /* Unit Pills */
+    .unit-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+    .unit-pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .unit-pill:hover { border-color: var(--primary); color: var(--primary); }
+    .unit-pill.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* Search */
+    .search-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .search-input {
+      flex: 1 1 260px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light); }
+
+    .section { display: none; }
+    .section.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      color: var(--primary);
+      font-size: 1.2rem;
+    }
+    .card h3 {
+      margin: 14px 0 8px;
+      color: #0d9488;
+      font-size: 1.02rem;
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 4px;
+    }
+
+    /* Vocab Grid */
+    .vocab-group-title {
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      margin: 14px 0 10px;
+      font-size: 0.95rem;
+    }
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 10px;
+    }
+    .vocab-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .vocab-en {
+      font-weight: 700;
+      color: var(--primary);
+      direction: ltr;
+      text-align: left;
+      font-size: 0.96rem;
+    }
+    .vocab-ar {
+      font-size: 0.88rem;
+      color: var(--text);
+      margin-top: 2px;
+    }
+    .vocab-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      direction: ltr;
+      text-align: left;
+      margin-top: 2px;
+    }
+    .speak-btn {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--primary);
+      border-radius: 8px;
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      cursor: pointer;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .speak-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Grammar Tables */
+    .table-wrap { overflow-x: auto; margin: 10px 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: right;
+    }
+    th { background: var(--primary-light); color: var(--primary); font-weight: 700; }
+    .ltr { direction: ltr; text-align: left; font-family: "Segoe UI", Arial, sans-serif; }
+    .rule-box {
+      background: #f0f9ff;
+      border-right: 4px solid var(--primary);
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin: 8px 0;
+      font-size: 0.94rem;
+    }
+
+    /* Composition */
+    .comp-text {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      direction: ltr;
+      text-align: left;
+      white-space: pre-line;
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+    .action-btn {
+      background: var(--primary);
+      color: #fff;
+      border: 0;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-top: 10px;
+      margin-left: 6px;
+    }
+    .action-btn.secondary { background: var(--accent); }
+
+    /* Quiz */
+    .quiz-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .quiz-q {
+      font-weight: 700;
+      direction: ltr;
+      text-align: left;
+      margin-bottom: 10px;
+      font-size: 0.98rem;
+    }
+    .quiz-opts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .opt-btn {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      direction: ltr;
+    }
+    .opt-btn:hover { border-color: var(--primary); }
+    .opt-btn.correct { background: var(--success-bg); border-color: var(--success); color: #166534; font-weight: 700; }
+    .opt-btn.wrong { background: var(--danger-bg); border-color: var(--danger); color: #991b1b; }
+    .quiz-feedback { font-size: 0.88rem; margin-top: 8px; font-weight: 600; }
+    .score-banner {
+      background: var(--accent-light);
+      color: #115e59;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+      padding: 18px 12px 28px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>منصة Super Goal 3 التفاعلية</h1>
+  <p>الصف الثالث المتوسط • الفصل الدراسي الأول • الوحدات 1 إلى 6</p>
+  <span class="teacher-badge">إعداد: أ. مريم الجعيد</span>
+</header>
+
+<div class="container">
+  <!-- Main Tabs -->
+  <div class="main-tabs">
+    <button class="tab-btn active" data-tab="vocab">📚 المفردات و Real Talk</button>
+    <button class="tab-btn" data-tab="grammar">📘 القواعد الشاملة</button>
+    <button class="tab-btn" data-tab="composition">✍️ التعابير (Writing)</button>
+    <button class="tab-btn" data-tab="quiz">📝 الاختبار التفاعلي</button>
+  </div>
+
+  <!-- Unit Filter Bar (for vocab, grammar, composition) -->
+  <div class="unit-bar" id="unitBar">
+    <button class="unit-pill active" data-unit="1">Unit 1: Lifestyles</button>
+    <button class="unit-pill" data-unit="2">Unit 2: Life Stories</button>
+    <button class="unit-pill" data-unit="3">Unit 3: When Are You Traveling?</button>
+    <button class="unit-pill" data-unit="4">Unit 4: What Do I Need to Buy?</button>
+    <button class="unit-pill" data-unit="5">Unit 5: Since When?</button>
+    <button class="unit-pill" data-unit="6">Unit 6: Do You Know Where It Is?</button>
+  </div>
+
+  <!-- VOCAB SECTION -->
+  <section id="sec-vocab" class="section active">
+    <div class="search-row">
+      <input type="text" id="vocabSearch" class="search-input" placeholder="ابحثي عن كلمة بالإنجليزية أو معناها بالعربية داخل الوحدة..." />
+    </div>
+    <div id="vocabContainer"></div>
+  </section>
+
+  <!-- GRAMMAR SECTION -->
+  <section id="sec-grammar" class="section">
+    <div id="grammarContainer"></div>
+  </section>
+
+  <!-- COMPOSITION SECTION -->
+  <section id="sec-composition" class="section">
+    <div id="compositionContainer"></div>
+  </section>
+
+  <!-- QUIZ SECTION -->
+  <section id="sec-quiz" class="section">
+    <div class="card">
+      <h2>📝 تدريب شامل للمراجعة (Practice Quiz)</h2>
+      <p style="margin-top:0;color:var(--muted);font-size:0.93rem;">نفس أسئلة المراجعة الشاملة من ملف القواعد — اختاري الإجابة الصحيحة للتحقق الفوري.</p>
+      <div class="score-banner">
+        <span id="scoreText">النتيجة: 0 / 8</span>
+        <button class="action-btn secondary" style="margin:0" onclick="resetQuiz()">إعادة الاختبار</button>
+      </div>
+      <div id="quizContainer"></div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  منصة Super Goal 3 التفاعلية • جميع المفردات والقواعد والتعابير مطابقة لملفات المنهج المرفقة • إعداد أ. مريم الجعيد
+</footer>
+
+<script>
+  const unitTitles = {
+    1: "Unit 1: Lifestyles — أنماط الحياة",
+    2: "Unit 2: Life Stories — قصص الحياة",
+    3: "Unit 3: When Are You Traveling? — متى ستسافر؟",
+    4: "Unit 4: What Do I Need to Buy? — ماذا أحتاج أن أشتري؟",
+    5: "Unit 5: Since When? — منذ متى؟",
+    6: "Unit 6: Do You Know Where It Is? — هل تعرف أين تقع؟"
+  };
+
+  const vocabData = {
+    1: [
+      { title: "Nouns — الأسماء", items: [
+        ["addict", "مدمن"], ["fanatic", "متعصب / شغوف جداً بشيء ما"], ["fitness", "لياقة بدنية"],
+        ["herbal tea", "شاي أعشاب"], ["lifestyle", "نمط حياة / أسلوب حياة"], ["puzzle", "لغز / أحجية"], ["thumb", "إبهام"]
+      ]},
+      { title: "Verbs — الأفعال", items: [
+        ["enjoy", "يستمتع"], ["hate", "يكره"], ["overdo", "يبالغ في فعل شيء / يفرط في"],
+        ["solve", "يحل (لغزاً أو مشكلة)"], ["work out", "يتمرن / يمارس التمارين الرياضية"]
+      ]},
+      { title: "Phrases with verbs — عبارات مع أفعال", items: [
+        ["access the Internet", "يتصل بالإنترنت / يدخل إلى الإنترنت"], ["chat online", "يدردش عبر الإنترنت"],
+        ["get a haircut", "يقص شعره"], ["spend money / time", "ينفق مالاً / يقضي وقتاً"]
+      ]},
+      { title: "Adjectives — الصفات", items: [
+        ["challenging", "صعب / يتطلب تحدياً"], ["physical", "بدني / جسدي"], ["proud", "فخور"], ["vegetarian", "نباتي"]
+      ]},
+      { title: "Adverbs & Expressions of Frequency — ظروف وعبارات التكرار", items: [
+        ["all the time", "طوال الوقت"], ["always", "دائماً"], ["every day/week", "كل يوم / كل أسبوع"],
+        ["frequently", "بشكل متكرر"], ["from time to time", "من وقت لآخر"], ["generally", "بشكل عام / عموماً"],
+        ["hardly ever", "بالكاد / نادراً جداً"], ["never", "أبداً"], ["normally", "في العادة / طبيعياً"],
+        ["now and then", "بين الحين والآخر"], ["occasionally", "من حين لآخر / في مناسبات متفرقة"], ["often", "غالباً"],
+        ["once/twice a day", "مرة / مرتين في اليوم"], ["once/twice a week", "مرة / مرتين في الأسبوع"],
+        ["once in a while", "مرة كل فترة / بين الفينة والأخرى"], ["rarely", "نادراً"], ["regularly", "بانتظام"],
+        ["seldom", "نادراً / قلما"], ["sometimes", "أحياناً"], ["usually", "عادة"]
+      ]},
+      { title: "Question words & Preposition — كلمات الاستفهام وحرف الجر", items: [
+        ["How long?", "كم المدة؟"], ["How much?", "كم الكمية / كم السعر؟"], ["How often?", "كم مرة؟"], ["except", "ما عدا / باستثناء (حرف جر)"]
+      ]},
+      { title: "Real Talk — تعبيرات المحادثة اليومية", items: [
+        ["exercise freak", "شخص مهووس بالتمارين الرياضية (يتمرن كثيراً)", "someone who exercises a lot"],
+        ["turn (someone) off", "لا يثير اهتمام الشخص إطلاقاً / ينفره", "does not interest at all"],
+        ["Anyway", "على أي حال (لتغيير الموضوع)", "a word to introduce a change in topic"],
+        ["You see", "كما ترى / الحقيقة أن (لتقديم شرح أو توضيح)", "a phrase to introduce an explanation"]
+      ]}
+    ],
+    2: [
+      { title: "Nouns — الأسماء", items: [
+        ["appointment", "موعد"], ["attitude", "موقف / سلوك / توجه"], ["blood", "دم"], ["colleague", "زميل عمل"],
+        ["community", "مجتمع"], ["donation", "تبرع"], ["effort", "مجهود / جهد"], ["employee", "موظف"],
+        ["facility", "مرفق / منشأة"], ["infant", "طفل رضيع"], ["leadership", "قيادة"], ["league", "دوري رياضي / رابطة"],
+        ["litter", "نفايات / قمامة مرمية"], ["newborn", "مولود جديد"], ["operation", "عملية / حملة منظمة"],
+        ["owner", "مالك"], ["principal", "مدير مدرسة"], ["twin", "توأم"]
+      ]},
+      { title: "Verbs — الأفعال", items: [
+        ["award", "يمنح جائزة / يكافئ"], ["compete", "يتنافس"], ["donate", "يتبرع"], ["encourage", "يشجع"],
+        ["gather", "يجتمع / يتجمع"], ["join", "ينضم إلى"], ["practice", "يتدرب / يمارس"], ["receive", "يستلم / يتلقى"]
+      ]},
+      { title: "Phrases with verbs — عبارات مع أفعال", items: [
+        ["comb the beach", "يمشط الشاطئ (يبحث فيه بدقة للتنظيف)"], ["get in touch with", "يتواصل مع"],
+        ["grow up", "ينشأ / يكبر"], ["take responsibility", "يتحمل المسؤولية"], ["used to", "اعتاد أن (لعادة في الماضي)"]
+      ]},
+      { title: "Adjectives & Wishing well — الصفات وتعبيرات التمني", items: [
+        ["environmental", "بيئي"], ["crippling", "مقعد / معطل للحركة"], ["hopeful", "متفائل / مفعم بالأمل"],
+        ["original", "أصلي"], ["outstanding", "ممتاز / متميز"], ["congratulations", "تهانينا / مبارك"],
+        ["wish (someone) all the best", "يتمنى لشخص ما كل التوفيق والخير"]
+      ]},
+      { title: "Real Talk — تعبيرات المحادثة اليومية", items: [
+        ["to turn up", "يظهر بشكل غير متوقع", "to appear unexpectedly"],
+        ["What about...?", "ماذا عن...؟ (تستخدم لفتح موضوع جديد)", "used to introduce a new topic"],
+        ["to be into something", "أن يكون مهتماً بشيء أو يحبه", "to be interested in, to like"],
+        ["big break", "فرصة كبيرة ومهمة", "important opportunity"]
+      ]},
+      { title: "Quick Check Vocabulary — مفردات المراجعة السريعة", items: [
+        ["donated", "تبرع (أعطى لجمعية خيرية)", "gave to charity"],
+        ["appointment", "موعد (ترتيب للقاء)", "an arrangement to meet"],
+        ["outstanding", "ممتاز / متميز", "excellent"],
+        ["encouraged", "شجع (دعم شخصاً لينجح)", "supported someone to succeed"],
+        ["gathered", "تجمع / اجتمع", "got together/met"],
+        ["infant", "طفل رضيع", "a baby"]
+      ]},
+      { title: "Additional Vocabulary — مفردات التوصيل الإضافية", items: [
+        ["abroad", "في الخارج (في دول أخرى)", "in other countries"],
+        ["humanitarian", "إنساني / محب للخير", "a person who helps others"],
+        ["relief", "إغاثة / تخفيف", "taking away stress and pain"],
+        ["appoint", "يعين لمنصب مهم", "name someone for an important position"],
+        ["metropolis", "مدينة كبرى / عاصمة", "a big city"]
+      ]}
+    ],
+    3: [
+      { title: "Nouns — الأسماء", items: [
+        ["accent", "لهجة / لكنة"], ["baggage", "أمتعة السفر"], ["belongings", "ممتلكات / أغراض شخصية"],
+        ["boarding pass", "بطاقة صعود الطائرة"], ["carry-on", "حقيبة يد تحمل داخل الطائرة"], ["climate", "مناخ / طقس"],
+        ["container", "عبوة / حاوية"], ["departure", "مغادرة"], ["difficulty", "صعوبة"],
+        ["exchange student", "طالب تبادل طلابي"], ["flight", "رحلة طيران"], ["gate", "بوابة (في المطار)"],
+        ["liquid", "سائل"], ["photo identification", "بطاقة هوية بصورة شخصية"], ["safety", "سلامة / أمان"],
+        ["stranger", "غريب"], ["suitcase", "حقيبة سفر"], ["tag", "بطاقة تعريف (على الحقيبة)"],
+        ["vaccination", "تطعيم / لقاح"], ["visa", "تأشيرة سفر (فيزا)"]
+      ]},
+      { title: "Verbs — الأفعال", items: [
+        ["board", "يصعد إلى (الطائرة)"], ["check", "يتحقق / يفحص / يسلم الأمتعة"], ["ensure", "يضمن / يتأكد من"],
+        ["identify", "يحدد الهوية / يتعرف على"], ["leave", "يغادر / يترك"], ["miss", "يفوت (الرحلة) / يفتقد"],
+        ["pack", "يحزم (الأمتعة)"], ["proceed", "يتابع / يتوجه إلى"], ["remove", "يزيل / يخلع"]
+      ]},
+      { title: "Phrases, Adjectives & Adverb — عبارات وصفات وظرف", items: [
+        ["fly back", "يعود بالطائرة"], ["make a mistake", "يرتكب خطأ"], ["take off (your shoes)", "تخلع (حذاءك)"],
+        ["delayed", "متأخر (صفة)"], ["major", "رئيسي / كبير (صفة)"], ["necessary", "ضروري (صفة)"],
+        ["required", "مطلوب (صفة)"], ["nowadays", "في الوقت الحاضر / هذه الأيام (ظرف)"]
+      ]},
+      { title: "Expressions & Idioms — التعبيرات والمصطلحات", items: [
+        ["compared to", "مقارنة بـ"], ["for a while", "لفترة من الوقت"], ["in case of", "في حالة"],
+        ["Don't worry. I'll be all right.", "لا تقلق. سأكون بخير. (للطمأنة)"],
+        ["May I (see your ticket), please?", "هل يمكنني رؤية تذكرتك، من فضلك؟ (للطلب)"],
+        ["Sure.", "بالتأكيد. (للموافقة)"], ["That won't be necessary.", "لن يكون ذلك ضرورياً."]
+      ]},
+      { title: "Real Talk — تعبيرات المحادثة اليومية", items: [
+        ["kind of", "نوعاً ما / إلى حد ما", "in some ways / slightly"],
+        ["pretty", "جداً / إلى حد كبير", "very / quite"],
+        ["pick up", "يتعلم / يكتسب (مهارة أو لغة بسرعة)", "learn"]
+      ]},
+      { title: "After Reading — كلمات القراءة", items: [
+        ["unique", "فريد من نوعه / مميز", "special"],
+        ["to run out", "ينفد / ينتهي", "to come to an end, be left without"],
+        ["dialects", "لهجات محلية", "local varieties of language"],
+        ["recite", "يتلو / يردد عن ظهر قلب", "repeat from memory"],
+        ["rich", "غني (يحتوي على الكثير من الأشياء الجيدة)", "have a lot of good things"],
+        ["heritage", "تراث / تقاليد", "traditions"],
+        ["buzzing", "نابض بالحياة / مزدحم ونشط", "busy and lively"],
+        ["atmosphere", "أجواء / الجو العام للمكان", "the way a place or situation makes you feel"]
+      ]}
+    ],
+    4: [
+      { title: "Nouns (Food & Ingredients) — الأطعمة والمكونات", items: [
+        ["appetizer", "مقبلات"], ["avocado", "أفوكادو"], ["bean", "فاصوليا / فول"], ["beef", "لحم بقري"],
+        ["bread", "خبز"], ["butter", "زبدة"], ["carrot", "جزر"], ["cereal", "حبوب إفطار"], ["cheese", "جبن"],
+        ["chicken", "دجاج"], ["condiment", "توابل / بهارات / صوص إضافي"], ["corn oil", "زيت ذرة"],
+        ["crab", "سلطعون (كابوريا)"], ["cucumber", "خيار"], ["dairy product", "منتجات ألبان"], ["dates", "تمر"],
+        ["egg", "بيض"], ["flour", "دقيق / طحين"], ["fruit", "فاكهة"], ["garlic", "ثوم"], ["grain", "حبوب (قمح، شعير...)"],
+        ["grape", "عنب"], ["ingredient", "مكون في وصفة"], ["lamb", "لحم ضأن (خروف)"], ["lettuce", "خس"],
+        ["mango", "مانجو"], ["margarine", "سمن نباتي / مارغرين"], ["meat", "لحم"], ["milk", "حليب"], ["mushroom", "فطر (مشروم)"],
+        ["olive oil", "زيت زيتون"], ["onion", "بصل"], ["papaya", "بابايا"], ["parsley", "بقدونس"], ["pepper", "فلفل"],
+        ["pineapple", "أناناس"], ["potato", "بطاطس"], ["recipe", "وصفة طعام"], ["rice", "أرز"], ["salmon", "سلمون"],
+        ["salt", "ملح"], ["sausage", "سجق / نقانق"], ["seafood", "مأكولات بحرية"], ["shrimp", "روبيان (جمبري)"],
+        ["squid", "حبار (كاليماري)"], ["strawberry", "فراولة"], ["sugar", "سكر"], ["vegetable", "خضار"],
+        ["watermelon", "بطيخ"], ["yogurt", "زبادي"]
+      ]},
+      { title: "Partitives — أدوات التجزئة والقياس", items: [
+        ["cup of", "كوب من"], ["kilo of", "كيلو من"], ["package of", "عبوة / علبة من"],
+        ["tablespoon of", "ملعقة طعام من"], ["teaspoon of", "ملعقة شاي من"]
+      ]},
+      { title: "Verbs (Cooking) — أفعال الطبخ والتحضير", items: [
+        ["add", "يضيف"], ["bake", "يخبز"], ["boil", "يغلي / يسلق"], ["cover", "يغطي"], ["fry", "يقلي"],
+        ["grill", "يشوي (على الشواية)"], ["mix", "يخلط"], ["roast", "يحمر / يشوي بالفرن"], ["spread", "يفرد / يدهن"], ["steam", "يطهو على البخار"]
+      ]},
+      { title: "Sequence words & Pronouns — كلمات التسلسل والضمائر", items: [
+        ["first", "أولاً"], ["then", "ثم"], ["after that", "بعد ذلك"], ["finally", "أخيراً"],
+        ["anything", "أي شيء (ضمير)"], ["nothing", "لا شيء (ضمير)"], ["something", "شيء ما (ضمير)"]
+      ]},
+      { title: "Expressions of quantity & Offers — عبارات الكمية وتقديم العروض", items: [
+        ["a dozen", "دزينة (12 قطعة)"], ["a few", "قليل من (للمعدود)"], ["a little", "قليل من (لغير المعدود)"],
+        ["a lot of", "الكثير من"], ["enough", "كافٍ"], ["many", "كثير (للمعدود)"], ["much", "كثير (لغير المعدود)"],
+        ["Do you need any help?", "هل تحتاج إلى أي مساعدة؟ (تقديم عرض)"],
+        ["Would you like some more?", "هل ترغب بالمزيد؟ (تقديم عرض)"]
+      ]},
+      { title: "Real Talk — تعبيرات المحادثة اليومية", items: [
+        ["you guys", "يا جماعة / أنتم", "an informal way to address two or more people"],
+        ["I can't wait.", "لا أستطيع الانتظار (متحمس جداً)", "I am very eager for something."],
+        ["Everything's under control.", "كل شيء تحت السيطرة / منظم", "Everything is organized."],
+        ["I've had more than enough.", "لقد تناولت أكثر من الكفاية", "I can't eat any more."]
+      ]}
+    ],
+    5: [
+      { title: "Nouns — الأسماء", items: [
+        ["accounting", "محاسبة"], ["brick", "طوبة / قالب طوب"], ["consumer", "مستهلك"], ["device", "جهاز"],
+        ["feature", "ميزة / خاصية"], ["image", "صورة"], ["invention", "اختراع"], ["microwave oven", "فرن ميكروويف"],
+        ["model", "نموذج / طراز"], ["printer", "طابعة"], ["printing press", "آلة طباعة / مطبعة"],
+        ["recharge", "إعادة شحن"], ["resolution", "دقة (الصورة أو الشاشة)"]
+      ]},
+      { title: "Verbs — الأفعال", items: [
+        ["appear", "يظهر"], ["capture", "يلتقط (صورة) / يأسر"], ["invent", "يخترع"], ["offer", "يعرض / يقدم"],
+        ["produce", "ينتج"], ["take up", "يشغل (مساحة أو وقتاً)"], ["take over", "يسيطر على / يحل محل"]
+      ]},
+      { title: "Adjectives — الصفات", items: [
+        ["available", "متاح / متوفر"], ["clumsy", "غير مريح / ثقيل وضخم الحركة"], ["conventional", "تقليدي"],
+        ["digital", "رقمي"], ["entire", "كامل / بأكمله"], ["high-tech", "متطور تقنياً / ذو تقنية عالية"],
+        ["household", "منزلي"], ["huge", "ضخم"], ["light", "خفيف (الوزن)"], ["mass", "ضخم / جماعي (إنتاج بالجملة)"],
+        ["movable", "متحرك / قابل للنقل"], ["portable", "محمول / سهل الحمل"], ["professional", "احترافي / مهني"],
+        ["successful", "ناجح"], ["widespread", "واسع الانتشار"]
+      ]},
+      { title: "Prepositions & Idioms — حروف الجر والمصطلحات", items: [
+        ["for", "لمدة (حرف جر للزمن)"], ["since", "منذ (حرف جر للزمن)"], ["be around", "يكون موجوداً / متوفراً منذ فترة"],
+        ["by accident", "عن طريق الصدفة"], ["hit the market", "يُطرح في الأسواق"]
+      ]},
+      { title: "Real Talk — تعبيرات المحادثة اليومية", items: [
+        ["Long time no see.", "لم أرك منذ زمن طويل", "I haven't seen you for a long time."],
+        ["...er", "صوت تردد يُظهر أن المتحدث يفكر", "a sound of hesitation"],
+        ["What have you been up to?", "ماذا تفعل هذه الأيام؟ / ما أخبارك؟", "What are you doing these days?"],
+        ["Congratulations!", "تهانينا! / مبارك", "a response to good news relating to an achievement"],
+        ["settle down", "يستقر / يتزوج", "get married"]
+      ]},
+      { title: "After Reading — كلمات القراءة", items: [
+        ["technique", "تقنية / طريقة للقيام بالأشياء", "a way of doing things"],
+        ["sequence", "تسلسل / تتابع أحداث بترتيب معين", "actions or events in a particular order"],
+        ["interrupt", "يقاطع (يتوقف في المنتصف)", "stop in the middle"],
+        ["miniature", "مصغر (نموذج صغير)", "a small model"],
+        ["innovation", "ابتكار (طريقة جديدة)", "a new way of doing things"],
+        ["accomplish", "يُنجز (ينجح في القيام بشيء ما)", "succeed in doing something"]
+      ]}
+    ],
+    6: [
+      { title: "Nouns — الأسماء", items: [
+        ["bridge", "جسر"], ["bullet train", "قطار سريع (القطار الرصاصة)"], ["commuter", "شخص يتنقل يومياً بين منزله وعمله"],
+        ["fare", "أجرة (المواصلات أو التذكرة)"], ["suburb", "ضاحية (خارج وسط المدينة)"], ["survey", "استبيان / مسح استطلاعي"],
+        ["vehicle", "مركبة / وسيلة نقل"]
+      ]},
+      { title: "Features of a town / community — مميزات المدينة والمجتمع", items: [
+        ["clean air", "هواء نقي / نظيف"], ["cost of living", "تكلفة المعيشة"], ["crime rate", "معدل الجريمة"],
+        ["green area", "مساحة خضراء"], ["housing", "الإسكان / المساكن"], ["public transportation system", "نظام النقل العام"],
+        ["quality of life", "جودة الحياة"], ["recreation", "الترفيه / الاستجمام"]
+      ]},
+      { title: "Measurement words & Verbs — وحدات القياس والأفعال", items: [
+        ["kilometer", "كيلومتر (وحدة قياس)"], ["mile", "ميل (وحدة قياس)"], ["commute", "يتنقل يومياً (بين العمل والمنزل)"],
+        ["cycle", "يركب الدراجة الهوائية"], ["move out", "ينتقل من مسكنه / يغادر المنزل"], ["park", "يركن / يوقف (السيارة)"],
+        ["renovate", "يجدد / يرمم"]
+      ]},
+      { title: "Adjectives & Adverbs — الصفات والظروف", items: [
+        ["cozy", "دافئ ومريح"], ["efficient", "فعال / ذو كفاءة عالية"], ["low", "منخفض"], ["narrow", "ضيق"],
+        ["overall", "إجمالي / بشكل عام"], ["polluted", "ملوث"], ["punctual", "دقيق في المواعيد"],
+        ["approximately", "تقريباً (ظرف)"], ["roughly", "بصورة تقريبية / تقريباً (ظرف)"]
+      ]},
+      { title: "Real Talk — تعبيرات المحادثة اليومية", items: [
+        ["a bit", "قليلاً / بعض الشيء", "a little"],
+        ["run down", "متهالك / بحاجة إلى إصلاح أو صيانة", "in need of fixing/not looked after"],
+        ["Definitely!", "بالتأكيد (موافقة قوية)", "an expression that shows strong agreement"],
+        ["The only thing is that...", "الشيء الوحيد هو أن... (لطرح مشكلة)", "used to introduce a problem/issue"],
+        ["you can't have it all", "لا يمكنك الحصول على كل شيء", "everything has something negative"]
+      ]},
+      { title: "After Reading — كلمات القراءة", items: [
+        ["consecutive", "متتالية / متعاقبة", "an unbroken series"],
+        ["aspects", "جوانب / ميزات", "features"],
+        ["leading", "رائد / الأكثر أهمية", "most important"],
+        ["houses", "يضم / يحتوي على", "holds"],
+        ["combination", "مزيج / خليط", "mixture"]
+      ]}
+    ]
+  };
+
+  const grammarData = {
+    1: `
+      <div class="card">
+        <h2>الوحدة الأولى: أنماط الحياة (Unit 1: Lifestyles)</h2>
+        <h3>1. المضارع البسيط (Simple Present Tense)</h3>
+        <div class="rule-box">
+          يستخدم للحديث عن العادات، الروتين اليومي، والحقائق الثابتة.<br>
+          <span class="ltr"><strong>I / You / We / They + Verb (base)</strong> | <strong>He / She / It + Verb + s/es</strong></span><br>
+          • الإثبات: <span class="ltr">He plays football every day. / They play football every day.</span><br>
+          • النفي: نستخدم <strong>don't</strong> مع الجمع و <strong>doesn't</strong> مع المفرد ونرجع الفعل لأصله: <span class="ltr">She doesn't drink coffee.</span><br>
+          • السؤال: نبدأ بـ <strong>Do</strong> أو <strong>Does</strong>: <span class="ltr">Does Ali work here? / Do you wake up early?</span>
+        </div>
+
+        <h3>2. ظروف وتعبيرات التكرار (Adverbs & Expressions of Frequency)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>الظرف (Adverb)</th><th>النسبة</th><th>المعنى</th><th>مكان الظرف في الجملة</th></tr></thead>
+            <tbody>
+              <tr><td class="ltr">always</td><td>100%</td><td>دائماً</td><td>قبل الفعل الأساسي: <span class="ltr">I always study.</span></td></tr>
+              <tr><td class="ltr">usually</td><td>80%</td><td>عادة</td><td>بعد am / is / are: <span class="ltr">He is usually late.</span></td></tr>
+              <tr><td class="ltr">often</td><td>60%</td><td>غالباً</td><td>تعبيرات التكرار في نهاية الجملة</td></tr>
+              <tr><td class="ltr">sometimes</td><td>50%</td><td>أحياناً</td><td class="ltr">once a week / twice a month / every day</td></tr>
+              <tr><td class="ltr">seldom / rarely</td><td>15%</td><td>نادراً</td><td>ملاحظة: never تفيد النفي فلا نضع معها not</td></tr>
+              <tr><td class="ltr">never</td><td>0%</td><td>أبداً</td><td class="ltr">She never lies. (Not: doesn't never)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>3. أدوات الاستفهام (How often / How much / How long)</h3>
+        <div class="rule-box">
+          • <span class="ltr"><strong>How often...?</strong></span> (كم مرة؟ - للتكرار): <span class="ltr">How often do you exercise? Twice a week.</span><br>
+          • <span class="ltr"><strong>How much...?</strong></span> (كم الكمية / السعر؟): <span class="ltr">How much time do you spend online?</span><br>
+          • <span class="ltr"><strong>How long...?</strong></span> (كم المدة؟): <span class="ltr">How long do you sleep? For 8 hours.</span>
+        </div>
+
+        <h3>4. محددات الكمية (All / Both / Neither / None)</h3>
+        <div class="rule-box">
+          • <strong>All</strong> (الكل - 3 فأكثر، فعل جمع): <span class="ltr">All of my friends are students.</span><br>
+          • <strong>Both</strong> (كلاهما - 2 فقط، فعل جمع): <span class="ltr">Both of them like soccer.</span><br>
+          • <strong>Neither</strong> (ولا واحد منهما - 2 فقط، فعل مفرد): <span class="ltr">Neither of us speaks French.</span><br>
+          • <strong>None</strong> (لا أحد / لا شيء - 3 فأكثر): <span class="ltr">None of the students failed.</span>
+        </div>
+      </div>
+    `,
+    2: `
+      <div class="card">
+        <h2>الوحدة الثانية: قصص الحياة (Unit 2: Life Stories)</h2>
+        <h3>1. الماضي البسيط (Simple Past Tense)</h3>
+        <div class="rule-box">
+          يُستخدم لحدث بدأ وانتهى في الماضي. الكلمات الدالة: <span class="ltr">yesterday, last (week/year), ago, 2010</span>.<br>
+          • الأفعال المنتظمة: <span class="ltr">Verb + ed (played, worked)</span> | غير المنتظمة: <span class="ltr">(went, saw, ate, bought)</span><br>
+          • أفعال الكينونة في الماضي: <strong>was</strong> للمفرد (<span class="ltr">I, He, She, It</span>) و <strong>were</strong> للجمع (<span class="ltr">We, You, They</span>).<br>
+          • النفي والسؤال: نستخدم <strong>didn't</strong> أو <strong>Did</strong> مع إرجاع الفعل للأصل (المصدر): <span class="ltr">Did you see him? / I didn't go.</span>
+        </div>
+
+        <h3>2. الماضي البسيط مع قاعدة used to (اعتاد أن)</h3>
+        <p>تستخدم للحديث عن عادة أو حالة كانت تحدث في الماضي ولم تعد تحدث الآن.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>الحالة</th><th>القاعدة</th><th>المثال</th></tr></thead>
+            <tbody>
+              <tr><td>الإثبات</td><td class="ltr">Subject + used to + Verb (base)</td><td class="ltr">He used to live in Jeddah.</td></tr>
+              <tr><td>النفي</td><td class="ltr">Subject + didn't use to + Verb (base)</td><td class="ltr">He didn't use to live in Jeddah.</td></tr>
+              <tr><td>السؤال</td><td class="ltr">Did + Subject + use to + Verb (base)?</td><td class="ltr">Did he use to play tennis?</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `,
+    3: `
+      <div class="card">
+        <h2>الوحدة الثالثة: متى ستسافر؟ (Unit 3: When Are You Traveling?)</h2>
+        <h3>1. المضارع المستمر للمستقبل (Present Progressive for Future)</h3>
+        <div class="rule-box">
+          نستخدمه للتعبير عن خطط وترتيبات مؤكدة في المستقبل (مع وقت محدد).<br>
+          <span class="ltr"><strong>Subject + (am / is / are) + Verb-ing</strong> | Ex: I am flying to Riyadh tomorrow.</span>
+        </div>
+
+        <h3>2. المستقبل باستخدام (going to) و (will)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>الأداة</th><th>الاستخدام</th><th>مثال</th></tr></thead>
+            <tbody>
+              <tr><td class="ltr">be going to + V</td><td>للتخطيط المسبق والنية</td><td class="ltr">We are going to visit our uncle.</td></tr>
+              <tr><td class="ltr">will + V base</td><td>للقرارات السريعة، التوقعات، والوعود</td><td class="ltr">I'll help you with your bag.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>3. المصدر للتعبير عن الغرض (Infinitives of Purpose)</h3>
+        <div class="rule-box">
+          نستخدم <span class="ltr"><strong>to + Verb (base)</strong></span> للإجابة عن سؤال لماذا؟ (Why) وتوضيح الغرض من الفعل.<br>
+          <span class="ltr">I went to the mall to buy a jacket.</span> — ذهبت إلى المول لكي أشتري سترة.
+        </div>
+
+        <h3>4. الروابط الزمنية (Time Clauses)</h3>
+        <div class="rule-box">
+          الروابط: <span class="ltr"><strong>before</strong></span> (قبل)، <span class="ltr"><strong>after</strong></span> (بعد)، <span class="ltr"><strong>when</strong></span> (عندما)، <span class="ltr"><strong>as soon as</strong></span> (بمجرد أن).<br>
+          قاعدة ذهبية في الجمل المستقبلية: يأتي بعد الرابط الزمني زمن <strong>المضارع البسيط</strong> (وليس will).<br>
+          ❌ <span class="ltr">as soon as I will arrive</span> | ✅ <span class="ltr">I will call you as soon as I arrive.</span>
+        </div>
+
+        <h3>5. حروف جر الحركة (Prepositions of Movement)</h3>
+        <div class="rule-box">
+          <span class="ltr"><strong>across</strong></span> (عبر / بالعرض) • <span class="ltr"><strong>through</strong></span> (من خلال / داخل نفق أو غابة) • <span class="ltr"><strong>along</strong></span> (على طول) • <span class="ltr"><strong>around</strong></span> (حول) • <span class="ltr"><strong>over</strong></span> (فوق) • <span class="ltr"><strong>under</strong></span> (تحت) • <span class="ltr"><strong>into</strong></span> (إلى داخل) • <span class="ltr"><strong>out of</strong></span> (خارج من)
+        </div>
+      </div>
+    `,
+    4: `
+      <div class="card">
+        <h2>الوحدة الرابعة: ماذا أحتاج أن أشتري؟ (Unit 4: What Do I Need to Buy?)</h2>
+        <h3>1. تعبيرات الكمية (Expressions of Quantity)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>المعنى</th><th>معدود (Countable)</th><th>غير معدود (Uncountable)</th><th>مع المعدود وغير المعدود</th></tr></thead>
+            <tbody>
+              <tr><td>كثير من</td><td class="ltr">many (كثير)</td><td class="ltr">much (كثير)</td><td class="ltr">a lot of (في الإثبات)</td></tr>
+              <tr><td>قليل من / بعض</td><td class="ltr">a few (Ex: a few apples)</td><td class="ltr">a little (Ex: a little sugar)</td><td class="ltr">some (إثبات وعرض)</td></tr>
+              <tr><td>أي / كافٍ</td><td>—</td><td>—</td><td class="ltr">any (نفي وسؤال) / enough</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>2. الضمائر غير المحددة (Something / Anything / Nothing)</h3>
+        <div class="rule-box">
+          • <strong>something</strong> (شيء ما - في الجملة المثبتة): <span class="ltr">I need something to drink.</span><br>
+          • <strong>anything</strong> (أي شيء - في النفي والسؤال): <span class="ltr">Is there anything in the fridge? / I didn't buy anything.</span><br>
+          • <strong>nothing</strong> (لا شيء - تعطي معنى النفي مع فعل مثبت): <span class="ltr">There is nothing in the box.</span>
+        </div>
+
+        <h3>3. كلمات التسلسل (Sequence Words)</h3>
+        <div class="rule-box">
+          لترتيب الخطوات نستخدم: <strong>First</strong> (أولاً) ← <strong>Then</strong> (ثم) ← <strong>After that</strong> (بعد ذلك) ← <strong>Finally</strong> (أخيراً).
+        </div>
+
+        <h3>4. الضمائر الانعكاسية (Reflexive Pronouns)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>I</th><th>You (مفرد)</th><th>He</th><th>She</th><th>It</th><th>We</th><th>You (جمع)</th><th>They</th></tr></thead>
+            <tbody>
+              <tr><td class="ltr">myself</td><td class="ltr">yourself</td><td class="ltr">himself</td><td class="ltr">herself</td><td class="ltr">itself</td><td class="ltr">ourselves</td><td class="ltr">yourselves</td><td class="ltr">themselves</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>5. أدوات الربط (Conjunctions: because / so)</h3>
+        <div class="rule-box">
+          • <strong>because</strong> (لأن - يأتي بعدها السبب): <span class="ltr">I stayed home because it was raining.</span><br>
+          • <strong>so</strong> (لذلك - يأتي بعدها النتيجة): <span class="ltr">It was raining, so I stayed home.</span>
+        </div>
+      </div>
+    `,
+    5: `
+      <div class="card">
+        <h2>الوحدة الخامسة: منذ متى...؟ (Unit 5: Since When?)</h2>
+        <h3>1. المضارع التام (Present Perfect Tense)</h3>
+        <div class="rule-box">
+          يُستخدم لحدث بدأ في الماضي وما زال مستمراً أو له أثر في الحاضر.<br>
+          <span class="ltr"><strong>I/We/You/They + have + V3 (Past Participle)</strong> | <strong>He/She/It + has + V3</strong></span><br>
+          • الإثبات: <span class="ltr">She has finished her homework. / I have lived here since 2020.</span><br>
+          • النفي: <span class="ltr">haven't / hasn't + V3</span> ← <span class="ltr">They haven't arrived yet.</span><br>
+          • السؤال: نبدأ بـ <strong>Have / Has</strong> أو <strong>How long</strong>: <span class="ltr">How long have you studied English?</span>
+        </div>
+
+        <h3>2. الفرق بين (for) و (since)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>الأداة</th><th>الاستخدام</th><th>أمثلة</th></tr></thead>
+            <tbody>
+              <tr><td class="ltr">for (لمدة)</td><td>يأتي بعدها مدة زمنية كاملة</td><td class="ltr">for two years / for 3 hours / for a long time</td></tr>
+              <tr><td class="ltr">since (منذ)</td><td>يأتي بعدها بداية الوقت (نقطة زمنية)</td><td class="ltr">since 2019 / since Monday / since I was a child</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `,
+    6: `
+      <div class="card">
+        <h2>الوحدة السادسة: هل توجد إطلالة؟ (Unit 6: Is There a View?)</h2>
+        <h3>1. المقارنة والتفضيل (Comparative & Superlative Adjectives)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>نوع الصفة</th><th>المقارنة بين اثنين (Comparative)</th><th>التفضيل (Superlative)</th></tr></thead>
+            <tbody>
+              <tr><td>قصيرة (مقطع واحد)</td><td class="ltr">adj + er + than (bigger than)</td><td class="ltr">the + adj + est (the biggest)</td></tr>
+              <tr><td>طويلة (أكثر من مقطع)</td><td class="ltr">more / less + adj + than</td><td class="ltr">the most / the least + adj</td></tr>
+              <tr><td>صفات شاذة (Irregular)</td><td class="ltr">good → better | bad → worse</td><td class="ltr">good → the best | bad → the worst</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>2. التعبير عن التساوي (as ... as) و (too / enough)</h3>
+        <div class="rule-box">
+          • <strong>as + adjective + as</strong> (للتساوي): <span class="ltr">This house is as big as that one.</span> (النفي: <span class="ltr">not as big as</span>)<br>
+          • <strong>too + adjective</strong> (أكثر من اللازم - معنى سلبي): <span class="ltr">The room is too small.</span><br>
+          • <strong>adjective + enough</strong> (بما يكفي): <span class="ltr">The room is big enough for us.</span>
+        </div>
+      </div>
+    `
+  };
+
+  const compositionData = {
+    1: {
+      title: "UNIT 1: LIFESTYLES — Common Habits of Young People",
+      text: `In my survey, young people in my country usually play video games. They often watch videos on their phones, and this makes them happy. Some students sometimes read books, but they rarely play sports. I think we should always try to choose good habits.`
+    },
+    2: {
+      title: "UNIT 2: LIFE STORIES — My Life Story",
+      text: `I was born in Jeddah, and I grew up with my family. I went to school when I was six. One important thing in my life was getting a good grade in school. My parents and teachers help me, and they make me feel happy. I want to do more good things in the future.`
+    },
+    3: {
+      title: "UNIT 3: WHEN ARE YOU TRAVELLING? — Email",
+      text: `Hi, my friend,
+I am studying in a foreign country. It is new and interesting. I feel happy, but I also miss my family. The school is good, and I am learning new things. I plan to visit places and make new friends.
+Write to me soon!
+Tahani`
+    },
+    4: {
+      title: "UNIT 4: WHAT DO I NEED TO BUY? — My Favorite Recipe: Fruit Salad",
+      text: `Ingredients:
+1 apple
+1 banana
+1 orange
+1 tablespoon of honey
+
+Directions:
+First, wash the fruits. Next, cut them into small pieces. Then, put them in a bowl. After that, add the honey. Finally, mix everything and enjoy your salad!`
+    },
+    5: {
+      title: "UNIT 5: SINCE WHEN? — My Important Possessions",
+      text: `I have two important things. The first one is my watch. I have had it for two years, and it is special because my mom gave it to me. The second one is my notebook. I have had it for one year, and I like it because I write in it. They are special to me, and I keep them safe.`
+    },
+    6: {
+      title: "UNIT 6: DO YOU KNOW WHERE IT IS? — The Aims of My City",
+      text: `My city wants to be clean, safe, and beautiful. It also wants more parks and good schools. We can help the city by keeping it clean, throwing trash in the bin, and following the rules. I can also save water and turn off lights. If we all help, our city will be a better place.`
+    }
+  };
+
+  const quizData = [
+    { q: "1. She ______ to school by bus every morning.", opts: ["(a) go", "(b) goes", "(c) going"], ans: 1 },
+    { q: "2. ______ of my two brothers lives in Dammam.", opts: ["(a) All", "(b) Both", "(c) Neither"], ans: 2 },
+    { q: "3. He didn't ______ like spicy food, but now he loves it.", opts: ["(a) used to", "(b) use to", "(c) using to"], ans: 1 },
+    { q: "4. I will text you as soon as I ______ home.", opts: ["(a) get", "(b) will get", "(c) got"], ans: 0 },
+    { q: "5. How ______ milk do we need for the cake?", opts: ["(a) many", "(b) few", "(c) much"], ans: 2 },
+    { q: "6. He was tired, ______ he went to bed early.", opts: ["(a) because", "(b) so", "(c) to"], ans: 1 },
+    { q: "7. I have lived in Jeddah ______ five years.", opts: ["(a) since", "(b) for", "(c) ago"], ans: 1 },
+    { q: "8. This apartment is ______ than the old one.", opts: ["(a) big", "(b) bigger", "(c) the biggest"], ans: 1 }
+  ];
+
+  let currentTab = "vocab";
+  let currentUnit = 1;
+  let answered = {};
+
+  function speak(text) {
+    if (!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US";
+    u.rate = 0.92;
+    window.speechSynthesis.speak(u);
+  }
+
+  function renderVocab() {
+    const q = (document.getElementById("vocabSearch").value || "").trim().toLowerCase();
+    const groups = vocabData[currentUnit] || [];
+    let html = `<div class="card"><h2>${unitTitles[currentUnit]}</h2>`;
+    let total = 0;
+
+    groups.forEach(g => {
+      const filtered = g.items.filter(it => {
+        if (!q) return true;
+        return it[0].toLowerCase().includes(q) || it[1].toLowerCase().includes(q) || (it[2] && it[2].toLowerCase().includes(q));
+      });
+      if (!filtered.length) return;
+      total += filtered.length;
+      html += `<div class="vocab-group-title">${g.title} (${filtered.length})</div><div class="vocab-grid">`;
+      filtered.forEach(it => {
+        const safeWord = it[0].replace(/'/g, "\\'");
+        html += `
+          <div class="vocab-item">
+            <div>
+              <div class="vocab-en">${it[0]}</div>
+              <div class="vocab-ar">${it[1]}</div>
+              ${it[2] ? `<div class="vocab-sub">${it[2]}</div>` : ""}
+            </div>
+            <button class="speak-btn" title="نطق الكلمة" onclick="speak('${safeWord}')">🔊</button>
+          </div>
+        `;
+      });
+      html += `</div>`;
+    });
+
+    if (total === 0) {
+      html += `<p style="color:var(--muted);text-align:center;">لا توجد نتائج مطابقة للبحث في هذه الوحدة.</p>`;
+    }
+    html += `</div>`;
+    document.getElementById("vocabContainer").innerHTML = html;
+  }
+
+  function renderGrammar() {
+    document.getElementById("grammarContainer").innerHTML = grammarData[currentUnit] || "";
+  }
+
+  function renderComposition() {
+    const c = compositionData[currentUnit];
+    const safeText = c.text.replace(/`/g, "\\`").replace(/\n/g, " ");
+    document.getElementById("compositionContainer").innerHTML = `
+      <div class="card">
+        <h2>${c.title}</h2>
+        <div class="comp-text" id="compTextBox">${c.text}</div>
+        <div>
+          <button class="action-btn" onclick="copyComp()">📋 نسخ التعبير</button>
+          <button class="action-btn secondary" onclick="speak(\`${safeText}\`)">🔊 استماع للتعبير</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function copyComp() {
+    const txt = document.getElementById("compTextBox").innerText;
+    navigator.clipboard.writeText(txt).then(() => alert("تم نسخ التعبير بنجاح!"));
+  }
+
+  function renderQuiz() {
+    let html = "";
+    quizData.forEach((item, idx) => {
+      html += `<div class="quiz-card">
+        <div class="quiz-q">${item.q}</div>
+        <div class="quiz-opts">
+          ${item.opts.map((opt, oi) => {
+            let cls = "opt-btn";
+            if (answered[idx] !== undefined) {
+              if (oi === item.ans) cls += " correct";
+              else if (oi === answered[idx]) cls += " wrong";
+            }
+            return `<button class="${cls}" onclick="pickAnswer(${idx}, ${oi})">${opt}</button>`;
+          }).join("")}
+        </div>
+        ${answered[idx] !== undefined ? `<div class="quiz-feedback" style="color:${answered[idx] === item.ans ? 'var(--success)' : 'var(--danger)'}">
+          ${answered[idx] === item.ans ? "إجابة صحيحة! أحسنتِ" : "إجابة غير صحيحة — الإجابة الصحيحة هي: " + item.opts[item.ans]}
+        </div>` : ""}
+      </div>`;
+    });
+    document.getElementById("quizContainer").innerHTML = html;
+    updateScore();
+  }
+
+  function pickAnswer(qIdx, oIdx) {
+    if (answered[qIdx] !== undefined) return;
+    answered[qIdx] = oIdx;
+    renderQuiz();
+  }
+
+  function updateScore() {
+    let score = 0;
+    Object.keys(answered).forEach(k => {
+      if (answered[k] === quizData[k].ans) score++;
+    });
+    document.getElementById("scoreText").textContent = `النتيجة: ${score} / ${quizData.length}`;
+  }
+
+  function resetQuiz() {
+    answered = {};
+    renderQuiz();
+  }
+
+  function refreshView() {
+    document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+    document.getElementById("sec-" + currentTab).classList.add("active");
+    document.getElementById("unitBar").style.display = currentTab === "quiz" ? "none" : "flex";
+    if (currentTab === "vocab") renderVocab();
+    if (currentTab === "grammar") renderGrammar();
+    if (currentTab === "composition") renderComposition();
+    if (currentTab === "quiz") renderQuiz();
+  }
+
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentTab = btn.dataset.tab;
+      refreshView();
+    });
+  });
+
+  document.querySelectorAll(".unit-pill").forEach(pill => {
+    pill.addEventListener("click", () => {
+      document.querySelectorAll(".unit-pill").forEach(p => p.classList.remove("active"));
+      pill.classList.add("active");
+      currentUnit = Number(pill.dataset.unit);
+      refreshView();
+    });
+  });
+
+  document.getElementById("vocabSearch").addEventListener("input", renderVocab);
+
+  refreshView();
+</script>
+</body>
+</html>
